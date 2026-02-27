@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALARMA</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap');
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    font-family:'Orbitron', sans-serif;
+    overflow:hidden;
+    background:linear-gradient(45deg,#ff00cc,#3333ff,#00ffcc,#ff0000);
+    background-size:400% 400%;
+    animation: fondo 8s infinite alternate;
+}
+
+@keyframes fondo{
+    0%{background-position:0% 50%;}
+    100%{background-position:100% 50%;}
+}
+
+h1{
+    font-size:60px;
+    color:#fff;
+    text-shadow:0 0 10px #fff,
+                0 0 20px #ff00ff,
+                0 0 40px #00ffff;
+    animation: parpadeo 1.5s infinite alternate;
+}
+
+@keyframes parpadeo{
+    from{opacity:1;}
+    to{opacity:0.6;}
+}
+
+.reloj{
+    font-size:50px;
+    color:#fff;
+    margin:20px;
+    text-shadow:0 0 20px #00ffff;
+}
+
+input, button{
+    padding:15px;
+    font-size:20px;
+    margin:10px;
+    border:none;
+    border-radius:15px;
+    outline:none;
+}
+
+input{
+    background:black;
+    color:#00ffcc;
+    box-shadow:0 0 15px #00ffcc;
+}
+
+button{
+    background:#ff00ff;
+    color:white;
+    cursor:pointer;
+    box-shadow:0 0 20px #ff00ff;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.2) rotate(5deg);
+    box-shadow:0 0 40px #fff;
+}
+
+.activada{
+    animation:vibrar 0.2s infinite;
+}
+
+@keyframes vibrar{
+    0%{transform:translateX(0);}
+    25%{transform:translateX(-5px);}
+    50%{transform:translateX(5px);}
+    75%{transform:translateX(-5px);}
+    100%{transform:translateX(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Alarma</h1>
+<div class="reloj" id="reloj"></div>
+
+<input type="time" id="horaAlarma">
+<button onclick="activarAlarma()">Activar</button>
+<button onclick="detenerAlarma()">Detener</button>
+
+<audio id="sonido" loop>
+<source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let alarmaHora = null;
+let activada = false;
+
+function actualizarReloj(){
+    let ahora = new Date();
+    let horas = String(ahora.getHours()).padStart(2,'0');
+    let minutos = String(ahora.getMinutes()).padStart(2,'0');
+    let segundos = String(ahora.getSeconds()).padStart(2,'0');
+    let horaActual = horas + ":" + minutos + ":" + segundos;
+    document.getElementById("reloj").textContent = horaActual;
+
+    if(activada && alarmaHora === horas + ":" + minutos){
+        document.getElementById("sonido").play();
+        document.body.classList.add("activada");
+    }
+}
+
+setInterval(actualizarReloj,1000);
+
+function activarAlarma(){
+    alarmaHora = document.getElementById("horaAlarma").value;
+    activada = true;
+    alert("🔥 Alarma activada para las " + alarmaHora);
+}
+
+function detenerAlarma(){
+    document.getElementById("sonido").pause();
+    document.getElementById("sonido").currentTime = 0;
+    document.body.classList.remove("activada");
+    activada = false;
+}
+</script>
+
+</body>
+</html>
